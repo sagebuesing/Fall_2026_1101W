@@ -1,0 +1,159 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{mytheoremstyle}
+% \usepackage{amsthm}
+% \usepackage{mdframed}
+% \usepackage[most]{tcolorbox}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{varwidth}
+\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=magenta,
+  urlcolor=PineGreen,
+  pdftitle={Overleaf Example},
+  pdfpagemode=FullScreen,
+}
+\usepackage[letterpaper, total={6.5in, 9in}]{geometry}
+\usepackage[dvipsnames]{xcolor}
+
+\urlstyle{same}
+\title{Projectile Motion: Warm Up}
+
+\author{\color{SeaGreen} Sage Buesing}
+\date{\today}
+\newcommand{\Tr}{\text{Tr}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\Z}{{\mathbb Z}}
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\sepline}{\break \vspace{0 cm} \hrulefill \vspace{0 cm} \break}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\integral}[2]{\int\limits_{#1}^{#2}}
+\newcommand{\pder}[2]{\frac{\partial #1}{\partial #2}}
+\renewcommand{\r}{\right}
+\renewcommand{\l}{\left}
+\renewcommand{\d}[1]{\text{d}#1}
+\newcommand{\del}{\nabla}
+\newcommand{\tder}[2]{\frac{\d{#1}}{\d{#2}}}
+\newcommand{\n}{\newline}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\hb}{\hbar}
+\newcommand{\paren}[1]{\left(#1\right)}
+\renewcommand{\t}[1]{\text{#1}}
+
+
+\begin{document}
+
+\maketitle
+
+Consider a ball thrown from height $h_0$ at $t=0$, that reaches a maximum height at $t=t_a$ of $\Delta h$ before returning to height $h_0$ at a horizontal distance of $\ell$, at time $t_f$. This process takes a time $\Delta t$.
+\section{Conservation of energy}\label{sec:Conservation of energy} % (fold)
+We can show that the time of the apogee (highest point) occurs at $\frac{\Delta t}{2}$ using conservation of energy. We know that, by conservation of energy, the change in the energy of the system should be accounted for by the work done from by/against gravity.
+Let's analyze the ascent first, then the descent
+\begin{enumerate}[label=(\alph*)]
+  \item
+    \underline{Ascent}
+
+    In the ascent, the initial energy is the kinetic energy at time $t=0$, where the initial velocity $\vec{v}(0)$ is some combination of $x$ and $y$ components of velocity.
+    \begin{align}
+      E_{init} &= \frac{1}{2}m\left|\vec{v}(0)\right|^2\\
+      \intertext{Using the Pythagorean theorem we know that $\left|\vec{v}(t)\right|^2 = v_x(t)^2 + v_y(t)^2$ for a time $t$}
+      &= \frac{1}{2}m\left(v_x(0)^2 + v_y(0)^2\right)
+    \end{align}
+    We note also that $v_x(t) \equiv v_x$ is constant since the only force acting on the ball is in the $y$ direction.
+
+    Because there must be no $y$ velocity at the apogee, we know that $v_y(t_a)=0$. Thus if we take $E_{final}$ as our energy at apogee
+
+    \begin{equation}
+      E_{final} = \frac{1}{2} m v_x^2
+    \end{equation}
+
+    The force of gravity acts in the $y$ direction, over a distance $\Delta h$. Since the ball is travelling up, this is energy taken away from the ball.
+
+    Plugging into our energy conservation equation
+
+    \begin{align}
+      E_{final} - E_{init} &= E_{in} - E_{out}\notag\\
+      \frac{1}{2} m v_x^2 - \frac{1}{2} m \left(v_x^2 + v_y(0)^2\right) &= -mg\Delta h\notag\\
+      - \frac{1}{2} m v_y(0)^2 &= -mg \Delta h\notag\\
+      \frac{1}{2} m v_y(0)^2 &= mg \Delta h
+      \label{eq:ascent}
+    \end{align}
+
+    From this we see that the change in $y$ velocity from $t=0$ to $t_a$ is $0-v_y(0) = -v_y(0)$
+
+    We can use the definition of average acceleration
+    \begin{equation}
+      a = \frac{\Delta v}{\Delta t}
+      \label{eq:accel}
+    \end{equation}
+    The ball is clearly accelerating at $-g$.
+    The time it takes for the ball to decelerate from $v_y(0)$ to $0$ is
+    \begin{align}
+      -g &= \frac{\Delta v}{\Delta t_{asc}}\\
+      -g &= \frac{v_{y,fin} - v_{y,init}}{\Delta t_{asc}}\\
+      \Delta t_{asc} &= \frac{v_y(t_a) - v_y(0)}{-g}\\
+      \Delta t_{asc} &= \frac{0 - v_y(0)}{-g}\\
+      \Delta t_{asc} &= \frac{v_y(0)}{g}
+      \label{eq:ascentt}
+    \end{align}
+
+
+  \item
+    \underline{Descent}
+
+    We can similarly assume that the final velocity is some combination of $x$ and $y$ components.
+
+    Let's write the new energy conservation equation. Note now that $E_{init}$ is now the energy at the time of apogee and $E_{final}$ is the time when the ball returns to $h_0$. Also we see that since the ball is now traveling downwards, we expect that energy in being put \emph{into} the ball, increasing its kinetic energy.
+
+    \begin{align}
+      E_{final} - E_{init} &= E_{in} - E_{out}\\
+      E_{final} - \frac{1}{2} m \left(v_x^2\right) &= mg\Delta h\\
+      \intertext{Since we know that $v_x$ is constant, we can write $E_{final} = \frac{1}{2} m \left(v_x^2 + v_y(t_f)^2\right)$}
+      \frac{1}{2} m \left(v_x^2 + v_y(t_f)^2\right) - \frac{1}{2} m \left(v_x^2\right) &= mg\Delta h\\
+      \frac{1}{2} m v_y(t_f)^2 &= mg \Delta h\\
+      \intertext{Now we can plug in \eqref{eq:ascent}}
+      \frac{1}{2} m v_y(t_f)^2 &= \frac{1}{2} m v_y(0)^2\\
+      v_y(t_f)^2 &= \pm v_y(0)^2\\
+      v_y(t_f) &= \pm v_y(0)
+    \end{align}
+
+    Notice that the $\pm$ needs to be included because negative and positive numbers both give positive squares.
+    Thus (the magnitude of) the final $y$ velocity is the same as the initial $y$ velocity, except we know it must be in the $-y$ direction because we now are in the descending branch. Together this means that, since $v_x$ is constant, that $ \left|\vec{v}(0)\right| = \left|\vec{v}(t_f)\right| $.
+
+    Using \eqref{eq:accel} to find the time it takes to accelerate from $0$ to $-v_y(0)$
+
+    \begin{align}
+      -g &= \frac{\Delta v}{\Delta t_{des}}\\
+      -g &= \frac{v_{y,fin} - v_{y,init}}{\Delta t_{des}}\\
+      -g &= \frac{v_y(t_f) - v(t_a)}{\Delta t_{des}}\\
+      \Delta t_{des} &= \frac{-v_y(0) - 0}{-g}\\
+      &=        \frac{v_y(0)}{g}\\
+      \intertext{Using what we saw in \eqref{eq:ascentt}}
+      \Delta t_{des} &= \Delta t_{asc} \equiv \Delta t
+    \end{align}
+
+
+
+\end{enumerate}
+
+Now it is simple to see that the horizontal distances to and from apogee are the same. Since the horizontal velocity is constant, we can use average velocity $v = \frac{\Delta x}{\Delta t} \implies \Delta x = v \Delta t$ to find displacements.
+The displacement horizontally on the way to apogee is $\Delta x_{asc} = v \Delta t_{asc} = v \Delta t = v \Delta t_{des} = \Delta x_{des}$.
+
+We have proved the correctness of the coach's statement.
+
+% section Conservation of energy (end)
+
+\end{document}

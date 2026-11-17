@@ -1,0 +1,134 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{mytheoremstyle}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{varwidth}
+\usepackage{cancel}
+\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=magenta,
+  urlcolor=PineGreen,
+  pdftitle={Overleaf Example},
+  pdfpagemode=FullScreen,
+}
+\usepackage[letterpaper, total={6.5in, 9in}]{geometry}
+\usepackage[dvipsnames]{xcolor}
+
+\urlstyle{same}
+\title{Perfectly Inelastic Collisions: Warm Up}
+
+\author{\color{SeaGreen} Sage Buesing}
+\date{\today}
+\newcommand{\Tr}{\text{Tr}}
+\newcommand{\annotate}[2]{\underbrace{#1}_{\mathclap{#2}}}
+\newcommand{\R}{{\mathbb R}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\Z}{{\mathbb Z}}
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\Q}{{\mathbb Q}}
+\newcommand{\sepline}{\break \vspace{0 cm} \hrulefill \vspace{0 cm} \break}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\integral}[2]{\int\limits_{#1}^{#2}}
+\newcommand{\pder}[2]{\frac{\partial #1}{\partial #2}}
+\renewcommand{\r}{\right}
+\renewcommand{\l}{\left}
+\renewcommand{\d}[1]{\text{d}#1}
+\newcommand{\del}{\nabla}
+\newcommand{\tder}[2]{\frac{\d{#1}}{\d{#2}}}
+\newcommand{\n}{\newline}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\hb}{\hbar}
+\newcommand{\paren}[1]{\left(#1\right)}
+\renewcommand{\t}[1]{\text{#1}}
+
+
+\usetikzlibrary{arrows.meta,arrows}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+
+\maketitle
+\section{Warm Up}\label{sec:Warm Up} % (fold)
+
+\subsection{Diagrams}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+
+
+    \draw[fill=cyan!75!green!62] (0,0) rectangle (2,1);
+    \draw[fill=cyan!75!green!62] (4,0) rectangle (6,1);
+    \draw[arrows=-Triangle, line width = 2] (2,0.5) -- (3,0.5);
+    % \draw[arrows=-Triangle] (7,0.5) -- (6,0.5);
+    \node[draw=none, align=center] at (1,0.45) {\LARGE $m_1$};
+    \node[draw=none, align=center] at (5,0.45) {\LARGE $m_2$};
+    \node[draw=none, yshift=10pt, node font = \Large] at (2.5,0.5) { $v_i$};
+    % \node[draw=none, yshift=10pt, node font = \Large] at (6.5,.5) { $v_2$};
+    \draw[arrows=o-Triangle, line width = 2] (0,-0.25) -- (8,-0.25);
+    \node[draw=none, yshift=10pt, node font = \Large] at (3,-1) { $\mathbf{x}$};
+  \end{tikzpicture}
+  \caption{Before collision. Object one is moving towards object two with velocity $v_i$. We choose the $x$ axis to point from the left to the right.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+
+
+    \draw[fill=cyan!75!green!62] (2,0) rectangle (4,1);
+    \draw[fill=cyan!75!green!62] (4,0) rectangle (6,1);
+    \draw[arrows=-Triangle, line width = 2] (6,0.5) -- (7,0.5);
+    \node[draw=none, align=center] at (3,0.45) {\LARGE $m_1$};
+    \node[draw=none, align=center] at (5,0.45) {\LARGE $m_2$};
+    \node[draw=none, align=center, yshift=10pt, node font = \Large] at (6.5,0.5) {$v_f$};
+    \draw[arrows=o-Triangle, line width = 2] (0,-0.25) -- (8,-0.25);
+    \node[draw=none, yshift=10pt, node font = \Large] at (3,-1) { $\mathbf{x}$};
+  \end{tikzpicture}
+  \caption{After collision. The object are moving together with joint velocity $v_f$.}
+\end{figure}
+
+
+\subsection{Final Velocity}\label{sec:Final Velocity} % (fold)
+
+Since the two blocks are held together, they must move at the same rate to stay together, ie. they have the same velocity $v_f$.
+
+% section Final Velocity (end)
+
+\subsection{Conservation of momentum}
+
+Let's choose our system to be both the first and second object, because once the collision occurs momentum is being transferred to the second object. It then is natural to include it too in our system.
+
+\begin{align}
+  p_{init} &= p_{final}\\
+  m_1 v_i &= m_1 v_f + m_2 v_f = \left(m_1 + m_2\right) v_f
+  \label{eq:momentum}
+\end{align}
+
+% section Warm Up (end)
+
+\section{Prediction}\label{sec:Prediction} % (fold)
+
+Solving \eqref{eq:momentum} for $v_f$
+\begin{equation}
+  v_f = \frac{m_1}{m_1+m_2}v_i
+\end{equation}
+
+\begin{enumerate}
+  \item \textbf{What if the masses are equal?}
+
+    Set $m_1 = m_2 \overset{\mathrm{def}}{\equiv} M$.
+\end{enumerate}
+
+% section Prediction (end)
+\end{document}

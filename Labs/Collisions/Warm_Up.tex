@@ -1,0 +1,317 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage{varwidth}
+\usepackage{cancel}
+\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=WildStrawberry,
+  filecolor=magenta,
+  urlcolor=PineGreen,
+  pdftitle={Overleaf Example},
+  pdfpagemode=FullScreen,
+}
+\usepackage[letterpaper, total={6.5in, 9in}]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{arrows.meta,arrows}
+\usetikzlibrary{shapes}
+
+
+\urlstyle{same}
+\title{ Collisions: When Objects Bounce \sepline \Large Warm-Up}
+% \pagecolor{black}
+% \color{white}
+
+\author{\color{SeaGreen} Sage Buesing}
+\date{\today}
+\usepackage{myformats}
+\usepackage{mycommands}
+
+\begin{document}
+
+\maketitle
+
+\section{Prediction and Warm Up}\label{sec:Prediction} % (fold)
+
+% section Prediction (end)
+\begin{enumerate}
+
+  \item \,
+
+    \begin{figure}[H]
+      \centering
+
+      \begin{tikzpicture}
+
+
+        \draw[fill=cyan!75!green!62] (-4,0) rectangle (-2,1);
+        \draw[fill=cyan!75!green!62] (0.5,0) rectangle (2.5,1);
+        \draw[arrows=-Triangle] (-2,0.5) -- (-1,0.5);
+        \node[draw=none, align=center] at (-3,0.5) {\LARGE $m_1$};
+        \node[draw=none, align=center] at (1.5,0.5) {\LARGE $m_2$};
+        \node[draw=none, yshift=10pt] at (-1.5,0.5) {\small $v^i_1$};
+        \draw[arrows=o-Triangle, line width = 2] (-5,-0.25) -- (5,-0.25);
+        \node[draw=none, yshift=10pt, node font = \Large] at (0,-1) {$\mathbf{x}$};
+      \end{tikzpicture}
+    \end{figure}
+    \usetikzlibrary{positioning}
+    \begin{figure}[H]
+      \centering
+
+      \begin{tikzpicture}
+
+
+        \draw[fill=cyan!75!green!62] (-2.5,0) rectangle (-0.5,1);
+        \draw[fill=cyan!75!green!62] (0.5,0) rectangle (2.5,1);
+        \draw[arrows=Triangle-] (-3.5,0.5) -- (-2.5,0.5);
+        \node[draw=none, align=center] at (-1.5,0.5) {\LARGE $m_1$};
+        \node[draw=none, align=center] at (1.5,0.5) {\LARGE $m_2$};
+        \node[draw=none, align=center, yshift=10pt,] at (-3,0.5) {\small $v^f_1$};
+        \draw[arrows=-Triangle] (2.5,0.5) -- (3.5,0.5);
+        \node[draw=none, align=center ,yshift=10pt] at (3,0.5) {\small $v^f_2$};
+        \node[shape=starburst, rotate=-35, fill opacity=0.8, scale = 1*0.8, fill=black] at (0,0.5) {};
+        \node[shape=starburst, rotate=-35, shade, shading=radial, inner color=orange, fill opacity=0.8, outer color=white, scale = .75*0.8] at (0,0.5) {};
+        \node[shape=starburst, rotate=-35, shade, shading=radial, inner color=white, fill opacity=.4
+        , outer color=white, scale = .25*0.8] at (0,0.5) {};
+        \draw[arrows=o-Triangle, line width = 2] (-5,-0.25) -- (5,-0.25);
+        \node[draw=none, yshift=10pt, node font = \Large] at (0,-1) {$\mathbf{x}$};
+      \end{tikzpicture}
+    \end{figure}
+    \begin{center}
+      \Large Or
+    \end{center}
+    \begin{figure}[H]
+      \centering
+
+      \begin{tikzpicture}
+
+
+        \draw[fill=cyan!75!green!62] (-3.5,0) rectangle (-1.5,1);
+        \draw[fill=cyan!75!green!62] (0.5,0) rectangle (2.5,1);
+        \draw[arrows=-Triangle] (-1.5,0.5) -- (-0.5,0.5);
+        \node[draw=none, align=center] at (-2.5,0.5) {\LARGE $m_1$};
+        \node[draw=none, align=center] at (1.5,0.5) {\LARGE $m_2$};
+        \node[draw=none, align=center, yshift=10pt,] at (-1,0.5) {\small $v^f_1$};
+        \draw[arrows=-Triangle] (2.5,0.5) -- (3.5,0.5);
+        \node[draw=none, align=center ,yshift=10pt] at (3,0.5) {\small $v^f_2$};
+        \node[shape=starburst, rotate=-35, fill opacity=0.8, scale = 1*0.8, fill=black] at (0,0.5) {};
+        \node[shape=starburst, rotate=-35, shade, shading=radial, inner color=orange, fill opacity=0.8, outer color=white, scale = .75*0.8] at (0,0.5) {};
+        \node[shape=starburst, rotate=-35, shade, shading=radial, inner color=white, fill opacity=.4
+        , outer color=white, scale = .25*0.8] at (0,0.5) {};
+        \draw[arrows=o-Triangle, line width = 2] (-5,-0.25) -- (5,-0.25);
+        \node[draw=none, yshift=10pt, node font = \Large] at (0,-1) {$\mathbf{x}$};
+      \end{tikzpicture}
+
+
+    \end{figure}
+
+  \item
+    The initial momentum:
+    \begin{align}
+      \Sigma p^\mathrm{init}=\sum\limits_{i=1}^{2} p_i^{\mathrm{init}} &= p_1^{\mathrm{init}} + 0\\
+      &= m_1v_1^{\mathrm{init}}
+      \intertext{Final momentum:}
+      \Sigma p^\mathrm{fin}=\sum\limits_{i=1}^{2} p_i^\mathrm{fin} &= p_1^\mathrm{fin} + p_2^\mathrm{fin}\\
+      &= m_1v_1^\mathrm{fin} + m_2v_2^\mathrm{fin}
+    \end{align}
+    Clearly the reasonable choice of axis is along the direction of motion for the $x$ axis. The momentum conservation equation becomes
+    \begin{align}
+      \Sigma_p^\mathrm{init} &= \Sigma_p^\mathrm{fin}\\
+      m_1v_1^\mathrm{init} &= m_1v_1^\mathrm{fin}+m_2v_2^\mathrm{fin}
+      \label{eq:MomentumConservation}
+    \end{align}
+
+  \item
+    Initial energy:
+    \begin{align}
+      \Sigma E^\mathrm{init} &= \sum\limits_{i=1}^{2} \mathrm{KE}^{\mathrm{init}}_i
+      \intertext{Since the only energy for these carts that is considered and exchanged in an elastic collision is kinetic energy}
+      &= \frac{1}{2} m_1 \left(v_1^\mathrm{init}\right)^2
+      \intertext{The final energy is then}
+      \Sigma E^\mathrm{fin} &= \sum\limits_{i=1}^{2} \mathrm{KE}^{\mathrm{fin}}_i\\
+      &= \frac{1}{2} m_1 \left(v_1^\mathrm{fin}\right)^2 + \frac{1}{2}m_2 \left(v_2^\mathrm{fin}\right)^2
+    \end{align}
+
+    Giving us an energy conservation equation
+    \begin{align}
+      \Sigma E^\mathrm{init} &= \Sigma E^\mathrm{fin}\\
+      \frac{1}{2} m_1 \left(v_1^\mathrm{init}\right)^2 &= \frac{1}{2}m_1\left(v_1^\mathrm{fin}\right)^2 + \frac{1}{2} m_2 \left(v_2^\mathrm{fin}\right)^2
+      \label{eq:Energyconservation}
+    \end{align}
+    Using Vernier and a beam balance, we can measure what $v_i^\mathrm{init}$ is as well as $m_1, m_2$.
+
+
+
+    We can now solve using \eqref{eq:MomentumConservation} and \eqref{eq:Energyconservation}.
+
+    We can solve out \eqref{eq:MomentumConservation} for $v_1^\mathrm{fin}$
+    \begin{align}
+      v_1^\mathrm{init}&=v_1^\mathrm{fin}+\frac{m_2}{m_1}v_2^\mathrm{fin}\\
+      v_1^\mathrm{init} - \frac{m_2}{m_1}v_2^\mathrm{fin} &= v_1^\mathrm{fin}\label{eq:momsolved}
+    \end{align}
+
+    And plugging \eqref{eq:momsolved} into $v_1^\mathrm{fin}$ in \eqref{eq:Energyconservation}.
+    \begin{align}
+      \frac{1}{2}m_1 \left(v_1^\mathrm{init}\right)^2 &= \frac{1}{2} m_1 \left(v_1^\mathrm{init} - \frac{m_2}{m_1}v_2^\mathrm{fin}\right)^2 + \frac{1}{2} m_2 \left(v_2^\mathrm{fin}\right)^2\\
+      \left(v_1^\mathrm{init}\right)^2 &=\left(v_1^\mathrm{init} - \frac{m_2}{m_1}v_2^\mathrm{fin}\right)^2 + \frac{m_2}{m_1}\left(v_2^\mathrm{fin}\right)^2
+      \intertext{We can then expand the first term on the right side}
+      \left(v_1^\mathrm{init}\right)^2 &= \left(v_1^\mathrm{init}\right)^2 - 2 \frac{m_2}{m_1}v_1^\mathrm{init}v_2^\mathrm{fin}+\frac{m_2^2}{m_1^2}\left(v_2^\mathrm{fin}\right)^2 + \frac{m_2}{m_1}\left(v_2^\mathrm{fin}\right)^2\\
+      0 &= - 2 \frac{m_2}{m_1}v_1^\mathrm{init}v_2^\mathrm{fin}+\frac{m_2^2}{m_1^2}\left(v_2^\mathrm{fin}\right)^2 + \frac{m_2}{m_1}\left(v_2^\mathrm{fin}\right)^2\\
+      2 \frac{m_2}{m_1}v_1^\mathrm{init}v_2^\mathrm{fin}&=\left(\frac{m_2^2}{m_1^2} +\frac{m_2}{m_1}\right)\left(v_2^\mathrm{fin}\right)^2\\
+      2 \frac{m_2}{m_1}v_1^\mathrm{init}&=\left(\frac{m_2^2}{m_1^2} +\frac{m_2}{m_1}\right)v_2^\mathrm{fin}\\
+      \frac{2}{1+\frac{m_2}{m_1}}v_1^\mathrm{init}&=v_2^\mathrm{fin}
+    \end{align}
+    We can always multiply by 1, so to simplify we multiply the left hand side by $\frac{m_1}{m_1}$
+    \begin{align}
+      \frac{m_1}{m_1}\frac{2}{1+\frac{m_2}{m_1}}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+      \frac{2m_1}{m_1+m_2}v_1^\mathrm{init}&=v_2^\mathrm{fin}\label{eq:v2fin}
+    \end{align}
+\end{enumerate}
+
+Now that we have $v_2^\mathrm{fin}$ in terms of $v_1^\mathrm{init}$, we can plug \eqref{eq:momsolved} back into \eqref{eq:MomentumConservation} to get $v_1^\mathrm{fin}$ in terms of $v_1^\mathrm{init}$
+
+\begin{align}
+  v_1^\mathrm{init} &= v_1^\mathrm{fin} + \frac{m_2}{m_1}\left(\frac{2}{1+\frac{m_2}{m_1}}v_1^\mathrm{init}\right)\\
+  v_1^\mathrm{init} &= v_1^\mathrm{fin} + \frac{2m_2}{m_1+m_2}v_1^\mathrm{init}\\
+  \left(1 - \frac{2m_2}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+  \left(\frac{m_1 + m_2}{m_1+m_2} - \frac{2m_2}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+  \left(\frac{m_1 - m_2}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\label{eq:v1fin}
+\end{align}
+
+
+Note that if $m_1 = m_2$ then \eqref{eq:v2fin} becomes
+\begin{align}
+  \frac{2}{1+\frac{m_1}{m_1}}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+  \frac{2}{1+1}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+  v_1^\mathrm{init}&=v_2^\mathrm{fin}
+\end{align}
+
+and \eqref{eq:v1fin} becomes
+
+\begin{align}
+  \left(\frac{m_1 - m_1}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+  \left(\frac{0}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+  0 &= v_1^\mathrm{fin}
+\end{align}
+
+This gives us a fun behavior- if the masses are the same then the velocity from the moving cart is completely transferred to the stationary cart after the collision.
+
+Similarly, we can consider two other cases
+\begin{enumerate}
+  \item
+
+    $m_1 \ll m_2$
+
+    If $m_1 \ll m_2$ then $m_2 - m_1 \approx m_2, \,m_1 + m_2 \approx m_2$, and similarly $\frac{m_1}{m_2}\approx 0$
+
+    Plugging into \eqref{eq:v1fin}
+    \begin{align}
+      \left(\frac{m_1 - m_2}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+      \left(\frac{-m_2}{m_2}\right)v_1^\mathrm{init} &\approx v_1^\mathrm{fin}\\
+      -v_1^\mathrm{init} &\approx v_1^\mathrm{fin}
+    \end{align}
+    We see that that in this case, the moving cart ricochets backwards with the same velocity.
+
+    We also see from \eqref{eq:v2fin}
+    \begin{align}
+      \frac{2m_1}{m_1+m_2}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+      2\frac{m_1}{m_2}v_1^\mathrm{init}&\approx v_2^\mathrm{fin}\\
+      0&\approx v_2^\mathrm{fin}
+    \end{align}
+    that the much heavier cart is basically stationary. Think about it perhaps as a cart hitting a wall.
+
+  \item
+
+    $m_1 \gg m_2$
+
+    If $m_1 \gg m_2$ then $m_1 - m_2 \approx m_1, \,m_1 + m_2 \approx m_1$, and similarly $\frac{m_2}{m_1}\approx 0$
+    Plugging into \eqref{eq:v1fin}
+    \begin{align}
+      \left(\frac{m_1 - m_2}{m_1+m_2}\right)v_1^\mathrm{init} &= v_1^\mathrm{fin}\\
+      \left(\frac{m_1}{m_1}\right)v_1^\mathrm{init} &\approx v_1^\mathrm{fin}\\
+      v_1^\mathrm{init} &\approx v_1^\mathrm{fin}
+    \end{align}
+    Thus the velocity of the moving cart, which is much heavier than the light cart it hits, is basically unchanged. We can think of it like a car colliding with a tiny rock kicked up from the road (of course this isn't perfect, because the rock will then probably have a small velocity of its own but if you like pretend it's a very small ball bearing dropped down from above).
+
+    Similarly using \eqref{eq:v2fin}
+    \begin{align}
+      \frac{2m_1}{m_1+m_2}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+      \frac{2m_1}{m_1}v_1^\mathrm{init}&=v_2^\mathrm{fin}\\
+      2v_1^\mathrm{init}&=v_2^\mathrm{fin}
+    \end{align}
+
+
+\end{enumerate}
+
+\section{Advice for the lab}\label{sec:Advice for the lab} % (fold)
+For the this lab (and the lab report that follows...) I would like you to take data of 5+ different pairings of masses $m_1,m_2$. As we saw in \eqref{eq:v2fin} and \eqref{eq:v1fin}, we can rearrange to find
+\begin{equation}
+  \frac{v_1^\mathrm{fin}}{v_1^\mathrm{init}}= \frac{m_1-m_2}{m_1+m_2}\qquad ; \qquad \frac{v_2^\mathrm{fin}}{v_1^\mathrm{init}}=\frac{2m_1}{m_1+m_2} \label{eq:ratios}
+\end{equation}
+
+Find these from the velocities you get from the slopes of the position versus time data obtained in Vernier.
+
+From these 5 or more trials, I want you to find experimental values of these ratios (with uncertainty) and compare those measurements with the theoretical values. Make a table that looks something like
+
+\begin{table}[H]
+  \caption{Sample masses table setup}\label{tab:massestable}
+  \begin{center}
+    \begin{tabular}{Sc|Sc|Sc|Sc||Sc|Sc||Sc|Sc||Sc|Sc}
+      \hline
+      Trial \# & $m_1$ & $m_2$ & $v_1^\mathrm{init}$ & $v_1^\mathrm{fin}$ & $v_2^\mathrm{fin}$ & $\frac{v_1^\mathrm{fin}}{v_1^\mathrm{init}}_{exp}$ & $\frac{v_2^\mathrm{fin}}{v_1^\mathrm{init}}_{exp}$ & $\frac{v_1^\mathrm{fin}}{v_1^\mathrm{init}}_{th}$ & $\frac{v_2^\mathrm{fin};}{v_1^\mathrm{init}}_{th}$ \\
+      % \multicolumn{1}{c}{$m_1$} &
+      % \multicolumn{1}{c}{$m_2$} &
+      % \multicolumn{1}{c||}{$v_1^\mathrm{init}$} &
+      % \multicolumn{1}{c}{$v_1^\mathrm{fin}$} &
+      % \multicolumn{1}{c}{$v_2^\mathrm{fin}$} \\
+      \hline
+      \hline
+      1 & \  & \  & \  & \  & \ & \ & \ & \ & \  \\
+      2 & \  & \  & \  & \  & \ & \ & \ & \ & \ \\
+      3 & \  & \  & \  & \  & \ & \ & \ & \ & \ \\
+      4 & \  & \  & \  & \  & \ & \ & \ & \ & \ \\
+      5 & \  & \  & \  & \  & \ & \ & \ & \ & \ \\
+      \vdots & \  & \  & \  & \  & & \ & \ & \ & \ \ \\
+    \end{tabular}
+  \end{center}
+\end{table}
+
+Make sure to include indications of masses and uncertainties.
+
+I would also like you to take 5+ measurements for a fixed combination of $m_1 \neq m_2$. This will yield a table that looks something like
+\begin{table}[H]
+  \caption{Sample velocities table setup}\label{tab:veltable}
+  \begin{center}
+    \begin{tabular}[H]{Sc|Sc||Sc|Sc}
+      Trial \# & $v_1^\mathrm{init}$ & $v_1^\mathrm{fin}$ & $v_2^\mathrm{fin}$\\
+      \hline
+      % \multicolumn{1}{c}{$m_1$} &
+      % \multicolumn{1}{c}{$m_2$} &
+      % \multicolumn{1}{c||}{$v_1^\mathrm{init}$} &
+      % \multicolumn{1}{c}{$v_1^\mathrm{fin}$} &
+      % \multicolumn{1}{c}{$v_2^\mathrm{fin}$} \\
+      \hline
+      1 & \ & \ & \ \\
+      2 & \ & \ & \ \\
+      3 & \ & \ & \ \\
+      4 & \ & \ & \ \\
+      5 & \ & \ & \ \\
+      \vdots & \ & \ & \
+    \end{tabular}
+  \end{center}
+\end{table}
+
+Again, be sure to include masses and uncertainties at somewhere in this table. Once you have this data collated, plot this data on a $v_1^\mathrm{fin}\ \mathrm{v.s.}\  v_1^\mathrm{init}$ graph and a $v_2^\mathrm{fin}\  \mathrm{v.s.}\  v_1^\mathrm{init}$ graph. Find the slope of \emph{these} and compare them to the expected slopes from \eqref{eq:v2fin} and \eqref{eq:v1fin}.
+
+% section Advice for the lab (end)
+
+\end{document}
